@@ -43,119 +43,146 @@
         /* Scroll slide animations */
         .slide-anim {
             opacity: 0;
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
         }
-        .slide-up { transform: translateY(34px); }
-        .slide-left { transform: translateX(-42px); }
-        .slide-right { transform: translateX(42px); }
-        .slide-scale { transform: scale(0.96) translateY(20px); }
+        .slide-up { transform: translateY(36px); }
+        .slide-left { transform: translateX(-44px); }
+        .slide-right { transform: translateX(44px); }
+        .slide-scale { transform: scale(0.95) translateY(22px); }
 
         .slide-anim.is-visible {
             opacity: 1;
             transform: translate3d(0, 0, 0) scale(1);
         }
 
-        /* Stagger helper for child items */
-        .stagger-child {
+        /* Staggered child animations */
+        .stagger-item {
             opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .is-visible .stagger-child {
+        .is-visible .stagger-item {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        /* Subtle continuous motion */
+        @keyframes softFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-soft-float {
+            animation: softFloat 4.5s ease-in-out infinite;
+        }
+
+        @keyframes kenBurns {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+        .animate-ken-burns {
+            animation: kenBurns 18s ease-in-out infinite;
+        }
+
+        /* Bar fill animation */
+        .bar-grow {
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .is-visible .bar-grow {
+            transform: scaleY(1);
         }
     </style>
 </head>
 <body class="bg-white text-slate-800 antialiased selection:bg-forest-600 selection:text-white overflow-x-hidden">
 
-    <!-- Full-Bleed Hero + Floating GoVenture-Style Navbar -->
-    <section id="beranda" class="relative min-h-[560px] lg:min-h-[640px] flex flex-col justify-between overflow-hidden bg-forest-950 text-white">
-        <!-- Hero Slides Background -->
+    <!-- Fixed Floating Navbar (Tetap di atas saat di-scroll) -->
+    <header id="main-navbar" class="fixed top-0 inset-x-0 z-50 px-4 sm:px-8 py-4 transition-all duration-300">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+            <a href="#beranda" class="flex items-center gap-2.5 shrink-0 group">
+                <span class="h-9 w-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-emerald-300 transition-transform duration-300 group-hover:scale-105">
+                    <i class="fa-solid fa-leaf text-sm"></i>
+                </span>
+                <div class="leading-none">
+                    <span class="block text-lg sm:text-xl font-bold tracking-tight text-white">GreenTrip</span>
+                    <span class="block text-[11px] font-medium text-emerald-200/90">Bali</span>
+                </div>
+            </a>
+
+            <!-- Center Pill Nav (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1 rounded-full bg-white/12 backdrop-blur-md border border-white/25 px-2.5 py-1.5 shadow-glass text-xs lg:text-sm font-medium text-white/90">
+                <a href="#beranda" class="px-4 py-1.5 rounded-full bg-white/20 text-white font-semibold transition">Beranda</a>
+                <a href="#tentang" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Tentang Kami</a>
+                <a href="#destinasi" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Destinasi</a>
+                <a href="#green-tourism" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Green Tourism</a>
+                <a href="#dampak" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Dampak</a>
+                <a href="#program" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Program</a>
+                <a href="#newsletter" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Newsletter</a>
+            </nav>
+
+            <!-- Right Pill CTA (Desktop) -->
+            <a href="#destinasi" class="hidden md:inline-flex items-center gap-2 rounded-full bg-white text-forest-950 hover:bg-emerald-50 px-4 py-2.5 text-xs font-bold tracking-wide uppercase transition shadow-glass shrink-0">
+                Jelajahi <i class="fa-solid fa-arrow-right text-[11px]"></i>
+            </a>
+
+            <!-- Hamburger Button (Mobile) -->
+            <button
+                id="hamburger-btn"
+                type="button"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false"
+                aria-controls="mobile-nav"
+                onclick="toggleMobileMenu()"
+                class="md:hidden h-10 w-10 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white hover:bg-white/25 flex items-center justify-center transition active:scale-95"
+            >
+                <i id="hamburger-icon" class="fa-solid fa-bars text-sm transition-transform duration-300"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-nav" class="md:hidden max-w-6xl mx-auto overflow-hidden max-h-0 opacity-0 transition-all duration-300 ease-out">
+            <nav class="mt-3 rounded-2xl bg-forest-950/95 backdrop-blur-xl border border-white/15 p-2 flex flex-col gap-1 text-sm font-medium text-white shadow-glass">
+                <a href="#beranda" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl bg-white/15 font-semibold">Beranda</a>
+                <a href="#tentang" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Tentang Kami</a>
+                <a href="#destinasi" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Destinasi</a>
+                <a href="#green-tourism" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Green Tourism</a>
+                <a href="#dampak" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Dampak</a>
+                <a href="#program" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Program</a>
+                <a href="#newsletter" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Newsletter</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Full-Bleed Hero (Gambar Full-Cover Tanpa Terpotong/Terganda) -->
+    <section id="beranda" class="relative min-h-[600px] lg:min-h-[680px] flex flex-col justify-between overflow-hidden bg-forest-950 text-white">
         <div id="hero-slides" class="absolute inset-0">
             <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-100">
-                <img src="Gambar/Lencana Ekowisata Eco Climate Bali.png" alt="Explore Bali, Preserve Nature" class="w-full h-full object-cover opacity-65 scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-forest-950/90"></div>
-                <div class="absolute inset-0 bg-gradient-to-r from-forest-950/85 via-forest-950/45 to-transparent"></div>
+                <img src="Gambar/Lencana Ekowisata Eco Climate Bali.png" alt="Explore Bali, Preserve Nature" class="w-full h-full object-cover object-center animate-ken-burns" />
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/45 to-forest-950/65"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-forest-950/80 via-forest-950/35 to-transparent"></div>
             </div>
             <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none">
-                <img src="Gambar/Infografik Ekowisata Bali Berkelanjutan.png" alt="Pariwisata Berkelanjutan Bali" class="w-full h-full object-cover opacity-60" />
-                <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-forest-950/90"></div>
-                <div class="absolute inset-0 bg-gradient-to-r from-forest-950/85 via-forest-950/45 to-transparent"></div>
+                <img src="Gambar/Infografik Ekowisata Bali Berkelanjutan.png" alt="Pariwisata Berkelanjutan Bali" class="w-full h-full object-cover object-center" />
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/45 to-forest-950/65"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-forest-950/80 via-forest-950/35 to-transparent"></div>
             </div>
             <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none">
-                <img src="Gambar/Peta.png" alt="Konservasi Pesisir Bali" class="w-full h-full object-cover opacity-60" />
-                <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-forest-950/90"></div>
-                <div class="absolute inset-0 bg-gradient-to-r from-forest-950/85 via-forest-950/45 to-transparent"></div>
+                <img src="Gambar/Peta.png" alt="Konservasi Pesisir Bali" class="w-full h-full object-cover object-center" />
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/45 to-forest-950/65"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-forest-950/80 via-forest-950/35 to-transparent"></div>
             </div>
         </div>
 
-        <!-- Floating Pill Navbar (GoVenture style, tanpa search & masuk; hamburger di mobile) -->
-        <header class="relative z-40 pt-5 px-4 sm:px-8">
-            <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-                <a href="#beranda" class="flex items-center gap-2.5 shrink-0 group">
-                    <span class="h-9 w-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-emerald-300 transition-transform duration-300 group-hover:scale-105">
-                        <i class="fa-solid fa-leaf text-sm"></i>
-                    </span>
-                    <div class="leading-none">
-                        <span class="block text-lg sm:text-xl font-bold tracking-tight text-white">GreenTrip</span>
-                        <span class="block text-[11px] font-medium text-emerald-200/90">Bali</span>
-                    </div>
-                </a>
-
-                <!-- Center Pill Nav (Desktop) -->
-                <nav class="hidden md:flex items-center gap-1 rounded-full bg-white/12 backdrop-blur-md border border-white/25 px-2.5 py-1.5 shadow-glass text-xs lg:text-sm font-medium text-white/90">
-                    <a href="#beranda" class="px-4 py-1.5 rounded-full bg-white/20 text-white font-semibold transition">Beranda</a>
-                    <a href="#tentang" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Tentang Kami</a>
-                    <a href="#destinasi" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Destinasi</a>
-                    <a href="#green-tourism" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Green Tourism</a>
-                    <a href="#dampak" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Dampak</a>
-                    <a href="#program" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Program</a>
-                    <a href="#newsletter" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Newsletter</a>
-                </nav>
-
-                <!-- Right Pill CTA (Desktop) -->
-                <a href="#destinasi" class="hidden md:inline-flex items-center gap-2 rounded-full bg-white text-forest-950 hover:bg-emerald-50 px-4 py-2.5 text-xs font-bold tracking-wide uppercase transition shadow-glass shrink-0">
-                    Jelajahi <i class="fa-solid fa-arrow-right text-[11px]"></i>
-                </a>
-
-                <!-- Hamburger Button (Mobile) -->
-                <button
-                    id="hamburger-btn"
-                    type="button"
-                    aria-label="Buka menu navigasi"
-                    aria-expanded="false"
-                    aria-controls="mobile-nav"
-                    onclick="toggleMobileMenu()"
-                    class="md:hidden h-10 w-10 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white hover:bg-white/25 flex items-center justify-center transition active:scale-95"
-                >
-                    <i id="hamburger-icon" class="fa-solid fa-bars text-sm transition-transform duration-300"></i>
-                </button>
-            </div>
-
-            <!-- Mobile Dropdown Menu -->
-            <div id="mobile-nav" class="md:hidden max-w-7xl mx-auto overflow-hidden max-h-0 opacity-0 transition-all duration-300 ease-out">
-                <nav class="mt-3 rounded-2xl bg-forest-950/95 backdrop-blur-xl border border-white/15 p-2 flex flex-col gap-1 text-sm font-medium text-white shadow-glass">
-                    <a href="#beranda" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl bg-white/15 font-semibold">Beranda</a>
-                    <a href="#tentang" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Tentang Kami</a>
-                    <a href="#destinasi" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Destinasi</a>
-                    <a href="#green-tourism" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Green Tourism</a>
-                    <a href="#dampak" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Dampak</a>
-                    <a href="#program" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Program</a>
-                    <a href="#newsletter" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Newsletter</a>
-                </nav>
-            </div>
-        </header>
-
-        <!-- Hero Content -->
-        <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-10 pb-8 lg:pb-12">
-            <div class="max-w-3xl space-y-5">
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-medium text-emerald-100">
+        <!-- Hero Content (Centered Container) -->
+        <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-28 sm:pt-36 pb-10 lg:pb-14 flex-1 flex flex-col justify-between">
+            <div class="max-w-3xl space-y-5 my-auto">
+                <span class="animate-soft-float inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-medium text-emerald-100">
                     <i class="fa-solid fa-leaf text-emerald-300"></i>
                     SUSTAINABLE TOURISM IN BALI
                 </span>
-                <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.02] text-white drop-shadow-sm">
+                <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.03] text-white drop-shadow">
                     Explore Bali,<br />Preserve Nature.
                 </h1>
                 <p class="text-base sm:text-lg lg:text-xl text-slate-100/95 leading-relaxed max-w-2xl">
@@ -171,8 +198,8 @@
                 </div>
             </div>
 
-            <!-- Hero Bottom Highlights + Slide Dots (seperti bar bawah GoVenture) -->
-            <div class="mt-12 pt-6 border-t border-white/20 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <!-- Hero Bottom Highlights + Slide Dots -->
+            <div class="mt-10 pt-6 border-t border-white/20 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl text-xs sm:text-sm text-slate-100/90">
                     <div class="flex items-start gap-3">
                         <span class="h-8 w-8 rounded-full border border-white/40 flex items-center justify-center shrink-0 mt-0.5">
@@ -197,7 +224,7 @@
         </div>
     </section>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-8 py-12 lg:py-16 space-y-16 lg:space-y-20">
+    <main class="max-w-6xl mx-auto px-4 sm:px-8 py-14 lg:py-20 space-y-16 lg:space-y-24">
 
         <!-- Tentang GreenTrip Bali -->
         <section id="tentang" class="slide-anim slide-left grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -205,7 +232,7 @@
                 <div class="rounded-3xl overflow-hidden border border-slate-100 shadow-soft">
                     <img src="Gambar/Hotel Terbengkalai.png" alt="Pariwisata Berkelanjutan Bali" class="w-full h-64 lg:h-72 object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
-                <div class="mt-3 sm:mt-0 sm:absolute sm:-bottom-4 sm:right-5 bg-white rounded-2xl px-4 py-3 shadow-soft border border-slate-100 flex items-center gap-3">
+                <div class="animate-soft-float mt-3 sm:mt-0 sm:absolute sm:-bottom-4 sm:right-5 bg-white rounded-2xl px-4 py-3 shadow-soft border border-slate-100 flex items-center gap-3">
                     <span class="h-10 w-10 rounded-xl bg-forest-100 text-forest-700 flex items-center justify-center text-base">
                         <i class="fa-solid fa-seedling"></i>
                     </span>
@@ -234,7 +261,7 @@
             </div>
         </section>
 
-        <!-- Destinasi Unggulan (Horizontal Scroll di Mobile, Grid 4 Kolom di Desktop) -->
+        <!-- Destinasi Unggulan -->
         <section id="destinasi" class="slide-anim slide-right space-y-5">
             <div class="space-y-1.5">
                 <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-forest-700">
@@ -249,7 +276,7 @@
             </div>
 
             <div class="flex md:grid md:grid-cols-4 gap-4 lg:gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
-                <article class="stagger-child snap-start shrink-0 w-[76%] sm:w-[48%] md:w-auto rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 40ms;">
+                <article class="stagger-item snap-start shrink-0 w-[76%] sm:w-[48%] md:w-auto rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 40ms;">
                     <div class="relative h-40 lg:h-44 overflow-hidden">
                         <img src="Gambar/Infografik Ekowisata Bali Berkelanjutan.png" alt="Jatiluwih Rice Terrace" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
                         <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-xs font-semibold text-forest-800">
@@ -267,7 +294,7 @@
                     </div>
                 </article>
 
-                <article class="stagger-child snap-start shrink-0 w-[76%] sm:w-[48%] md:w-auto rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 110ms;">
+                <article class="stagger-item snap-start shrink-0 w-[76%] sm:w-[48%] md:w-auto rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 110ms;">
                     <div class="relative h-40 lg:h-44 overflow-hidden">
                         <img src="Gambar/55 Hotel.jpg" alt="Penglipuran Village" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
                         <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-xs font-semibold text-forest-800">
@@ -285,7 +312,7 @@
                     </div>
                 </article>
 
-                <article class="stagger-child snap-start shrink-0 w-[76%] sm:w-[48%] md:w-auto rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 180ms;">
+                <article class="stagger-item snap-start shrink-0 w-[76%] sm:w-[48%] md:w-auto rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 180ms;">
                     <div class="relative h-40 lg:h-44 overflow-hidden">
                         <img src="Gambar/Peta.png" alt="Bali Mangrove Forest" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
                         <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-xs font-semibold text-forest-800">
@@ -303,7 +330,7 @@
                     </div>
                 </article>
 
-                <article class="stagger-child snap-start shrink-0 w-[76%] sm:w-[48%] md:w-auto rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 250ms;">
+                <article class="stagger-item snap-start shrink-0 w-[76%] sm:w-[48%] md:w-auto rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 250ms;">
                     <div class="relative h-40 lg:h-44 overflow-hidden">
                         <img src="Gambar/gambar_ketiga_eco_tourism.png" alt="Taman Sari Organic Farm" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
                         <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-xs font-semibold text-forest-800">
@@ -343,31 +370,31 @@
             </div>
 
             <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-5 gap-5 text-center relative z-10">
-                <div class="flex flex-col items-center gap-2.5 group">
+                <div class="stagger-item flex flex-col items-center gap-2.5 group" style="transition-delay: 40ms;">
                     <div class="h-14 w-14 rounded-full bg-white border border-forest-200 text-forest-700 flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:-translate-y-1.5">
                         <i class="fa-solid fa-tree text-lg"></i>
                     </div>
                     <span class="text-xs sm:text-sm font-semibold text-forest-900 leading-tight">Konservasi Alam</span>
                 </div>
-                <div class="flex flex-col items-center gap-2.5 group">
+                <div class="stagger-item flex flex-col items-center gap-2.5 group" style="transition-delay: 100ms;">
                     <div class="h-14 w-14 rounded-full bg-white border border-forest-200 text-forest-700 flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:-translate-y-1.5">
                         <i class="fa-solid fa-recycle text-lg"></i>
                     </div>
                     <span class="text-xs sm:text-sm font-semibold text-forest-900 leading-tight">Pengelolaan Sampah</span>
                 </div>
-                <div class="flex flex-col items-center gap-2.5 group">
+                <div class="stagger-item flex flex-col items-center gap-2.5 group" style="transition-delay: 160ms;">
                     <div class="h-14 w-14 rounded-full bg-white border border-forest-200 text-forest-700 flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:-translate-y-1.5">
                         <i class="fa-solid fa-droplet text-lg"></i>
                     </div>
                     <span class="text-xs sm:text-sm font-semibold text-forest-900 leading-tight">Penghematan Air</span>
                 </div>
-                <div class="flex flex-col items-center gap-2.5 group">
+                <div class="stagger-item flex flex-col items-center gap-2.5 group" style="transition-delay: 220ms;">
                     <div class="h-14 w-14 rounded-full bg-white border border-forest-200 text-forest-700 flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:-translate-y-1.5">
                         <i class="fa-solid fa-bolt text-lg"></i>
                     </div>
                     <span class="text-xs sm:text-sm font-semibold text-forest-900 leading-tight">Efisiensi Energi</span>
                 </div>
-                <div class="col-span-2 sm:col-span-1 flex flex-col items-center gap-2.5 group">
+                <div class="stagger-item col-span-2 sm:col-span-1 flex flex-col items-center gap-2.5 group" style="transition-delay: 280ms;">
                     <div class="h-14 w-14 rounded-full bg-white border border-forest-200 text-forest-700 flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:-translate-y-1.5">
                         <i class="fa-solid fa-users text-lg"></i>
                     </div>
@@ -394,22 +421,22 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                 <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    <div class="rounded-2xl border border-slate-200/80 bg-white p-5 hover:border-forest-300 hover:shadow-sm transition">
+                    <div class="stagger-item rounded-2xl border border-slate-200/80 bg-white p-5 hover:border-forest-300 hover:shadow-sm transition" style="transition-delay: 40ms;">
                         <i class="fa-solid fa-seedling text-forest-600 text-xl"></i>
                         <p class="text-3xl font-bold text-forest-950 mt-2">12</p>
                         <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Program Lingkungan</p>
                     </div>
-                    <div class="rounded-2xl border border-slate-200/80 bg-white p-5 hover:border-forest-300 hover:shadow-sm transition">
+                    <div class="stagger-item rounded-2xl border border-slate-200/80 bg-white p-5 hover:border-forest-300 hover:shadow-sm transition" style="transition-delay: 110ms;">
                         <i class="fa-solid fa-location-dot text-forest-600 text-xl"></i>
                         <p class="text-3xl font-bold text-forest-950 mt-2">20</p>
                         <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Destinasi Terdata</p>
                     </div>
-                    <div class="rounded-2xl border border-slate-200/80 bg-white p-5 hover:border-forest-300 hover:shadow-sm transition">
+                    <div class="stagger-item rounded-2xl border border-slate-200/80 bg-white p-5 hover:border-forest-300 hover:shadow-sm transition" style="transition-delay: 180ms;">
                         <i class="fa-solid fa-users text-forest-600 text-xl"></i>
                         <p class="text-3xl font-bold text-forest-950 mt-2">15</p>
                         <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Komunitas Terlibat</p>
                     </div>
-                    <div class="rounded-2xl border border-slate-200/80 bg-white p-5 hover:border-forest-300 hover:shadow-sm transition">
+                    <div class="stagger-item rounded-2xl border border-slate-200/80 bg-white p-5 hover:border-forest-300 hover:shadow-sm transition" style="transition-delay: 250ms;">
                         <i class="fa-solid fa-flask text-forest-600 text-xl"></i>
                         <p class="text-3xl font-bold text-forest-950 mt-2">8</p>
                         <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Program Konservasi</p>
@@ -423,19 +450,19 @@
                     </div>
                     <div class="h-28 flex items-end gap-3.5 pt-4">
                         <div class="flex-1 flex flex-col items-center gap-1.5">
-                            <div class="w-full rounded-t-lg bg-forest-100 h-9 transition-all duration-700"></div>
+                            <div class="bar-grow w-full rounded-t-lg bg-forest-100 h-9" style="transition-delay: 80ms;"></div>
                             <span class="text-xs text-slate-500">2023</span>
                         </div>
                         <div class="flex-1 flex flex-col items-center gap-1.5">
-                            <div class="w-full rounded-t-lg bg-forest-600/55 h-14 transition-all duration-700"></div>
+                            <div class="bar-grow w-full rounded-t-lg bg-forest-600/55 h-14" style="transition-delay: 160ms;"></div>
                             <span class="text-xs text-slate-500">2024</span>
                         </div>
                         <div class="flex-1 flex flex-col items-center gap-1.5">
-                            <div class="w-full rounded-t-lg bg-forest-600/85 h-20 transition-all duration-700"></div>
+                            <div class="bar-grow w-full rounded-t-lg bg-forest-600/85 h-20" style="transition-delay: 240ms;"></div>
                             <span class="text-xs text-slate-500">2025</span>
                         </div>
                         <div class="flex-1 flex flex-col items-center gap-1.5">
-                            <div class="w-full rounded-t-lg bg-forest-700 h-24 transition-all duration-700"></div>
+                            <div class="bar-grow w-full rounded-t-lg bg-forest-700 h-24" style="transition-delay: 320ms;"></div>
                             <span class="text-xs text-slate-500">2026</span>
                         </div>
                     </div>
@@ -443,10 +470,10 @@
             </div>
         </section>
 
-        <!-- Program & Kegiatan + Dukung UMKM Lokal (Horizontal Scroll di Mobile) -->
+        <!-- Program & Kegiatan + Dukung UMKM Lokal -->
         <section id="program" class="slide-anim slide-right">
             <div class="flex lg:grid lg:grid-cols-2 gap-5 lg:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-3 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0">
-                <div class="snap-start shrink-0 w-[90%] sm:w-[72%] lg:w-auto rounded-3xl border border-slate-200/80 bg-white p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center hover:shadow-soft transition-all duration-300">
+                <div class="stagger-item snap-start shrink-0 w-[90%] sm:w-[72%] lg:w-auto rounded-3xl border border-slate-200/80 bg-white p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center hover:shadow-soft transition-all duration-300" style="transition-delay: 60ms;">
                     <div class="sm:col-span-6 space-y-2.5">
                         <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-700">
                             <i class="fa-solid fa-leaf"></i> Program &amp; Kegiatan
@@ -466,7 +493,7 @@
                     </div>
                 </div>
 
-                <div class="snap-start shrink-0 w-[90%] sm:w-[72%] lg:w-auto rounded-3xl border border-slate-200/80 bg-white p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center hover:shadow-soft transition-all duration-300">
+                <div class="stagger-item snap-start shrink-0 w-[90%] sm:w-[72%] lg:w-auto rounded-3xl border border-slate-200/80 bg-white p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center hover:shadow-soft transition-all duration-300" style="transition-delay: 160ms;">
                     <div class="sm:col-span-6 space-y-2.5">
                         <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-700">
                             <i class="fa-solid fa-leaf"></i> Dukung UMKM Lokal
@@ -491,7 +518,7 @@
         <!-- Newsletter Bar -->
         <section id="newsletter" class="slide-anim slide-scale relative overflow-hidden rounded-3xl bg-forest-800 text-white px-6 py-7 sm:px-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div class="flex items-center gap-4 z-10">
-                <div class="h-12 w-12 rounded-2xl bg-white/15 flex items-center justify-center text-xl shrink-0">
+                <div class="animate-soft-float h-12 w-12 rounded-2xl bg-white/15 flex items-center justify-center text-xl shrink-0">
                     <i class="fa-regular fa-envelope"></i>
                 </div>
                 <div>
@@ -513,7 +540,7 @@
 
     <!-- Footer -->
     <footer class="slide-anim slide-up mt-8 bg-forest-950 text-slate-300 text-xs sm:text-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-10 grid grid-cols-1 md:grid-cols-12 gap-7">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-10 grid grid-cols-1 md:grid-cols-12 gap-7">
             <div class="md:col-span-3 space-y-2">
                 <div class="flex items-center gap-2.5">
                     <span class="h-8 w-8 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center">
@@ -568,6 +595,17 @@
     </footer>
 
     <script>
+        // Fixed navbar scroll state
+        const navbar = document.getElementById('main-navbar');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY > 40;
+            navbar.classList.toggle('bg-forest-950/90', scrolled);
+            navbar.classList.toggle('backdrop-blur-md', scrolled);
+            navbar.classList.toggle('shadow-lg', scrolled);
+            navbar.classList.toggle('py-2.5', scrolled);
+            navbar.classList.toggle('py-4', !scrolled);
+        });
+
         // Hamburger menu toggle
         const mobileNav = document.getElementById('mobile-nav');
         const hamburgerBtn = document.getElementById('hamburger-btn');
@@ -615,7 +653,7 @@
 
         setInterval(() => showSlide(currentSlide + 1), 6000);
 
-        // Scroll-triggered slide animations
+        // Scroll-triggered slide & stagger animations
         const slideObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
