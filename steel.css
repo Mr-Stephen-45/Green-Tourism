@@ -1,0 +1,180 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+nav {
+    border-bottom: 1px solid rgb(199, 199, 199);
+    padding-top: 18px;
+    padding-bottom: 3px;
+    font-size: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    margin-left: 20px;
+    flex: 1;
+    margin-bottom: 18px;
+}
+
+.logo img {
+    width: 15%;
+    transition: all 0.3s ease-in-out;
+}
+
+.logo img:hover {
+    width: 18%;
+    transform: rotate(360deg);
+}
+
+.menu {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+}
+
+.menu ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.menu ul li {
+    list-style-type: none;
+}
+
+.menu ul li a:hover {
+    border: 1px solid green;
+    background-color: green;
+    padding: 10px;
+    border-radius: 25px;
+    color: white;
+}
+
+.menu ul li:last-child {
+    margin-left: 0;
+}
+
+.menu ul li a {
+    text-decoration: none;
+    color: green;
+    transition: all 0.1s ease-in-out;
+}
+
+.hijau {
+    font-weight: 650;
+}
+
+.kanan {
+    display: flex;
+    flex: 1;
+    justify-content: flex-end;
+    gap: 20px;
+    list-style-type: none;
+    margin-right: 20px;
+    margin-bottom: 18px;
+}
+
+.kanan a {
+    color: green;
+    text-decoration: none;
+    transition: all 0.1s ease-in-out;
+}
+
+.kanan a:hover {
+    border: 1px solid green;
+    background-color: green;
+    padding: 10px;
+    border-radius: 25px;
+    color: white;
+}
+
+.latar {
+    background-color: green;
+}
+
+.home {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+.carousel-item {
+    transition: transform 0.8s ease-in-out;
+}
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.home p {
+    color: white;
+    font-size: 22px;
+    line-height: 0.8;
+}
+
+
+.home-1 {
+    background-image: url("Gambar/Pegunungan.jpg");
+}
+
+.home-2 {
+    background-image: url("Gambar/Pantai.jpg");
+}
+
+.home-3 {
+    background-image: url("Gambar/Persawahan.jpg");
+}
+
+
+.gambar img {
+    width: 40%;
+}
+
+a.tombol {
+    background-color: white;
+    color: green;
+    border: 1px solid white;
+    padding: 12px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 750;
+    transition: all 0.2s ease-in-out;
+}
+
+a.tombol:hover {
+    background-color: yellow;
+    border: 1px solid yellow;
+}
+
+.bawah {
+    margin-bottom: 30px;
+}
+
+.tulisan {
+    text-align: center;
+}
+
+.baris {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.baris img {
+    width: 3%;
+}

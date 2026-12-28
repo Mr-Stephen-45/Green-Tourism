@@ -1,0 +1,509 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+nav {
+    border-bottom: 1px solid rgb(199, 199, 199);
+    position: sticky;
+    top: 0;
+    padding-top: 18px;
+    padding-bottom: 3px;
+    font-size: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    z-index: 10;
+    background-color: white;
+}
+
+.wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    margin-left: 20px;
+    flex: 1;
+    margin-bottom: 18px;
+}
+
+.logo img {
+    width: 15%;
+    transition: all 0.3s ease-in-out;
+}
+
+.logo img:hover {
+    width: 18%;
+    transform: rotate(360deg);
+}
+
+.menu {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    margin-right: 40px;
+}
+
+.menu ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.menu ul li {
+    list-style-type: none;
+}
+
+.menu ul li a:hover {
+    border: 1px solid green;
+    background-color: green;
+    padding: 10px;
+    border-radius: 25px;
+    color: white;
+    z-index: 1;
+}
+
+.menu ul li:last-child {
+    margin-left: 0;
+}
+
+.menu ul li a {
+    text-decoration: none;
+    color: green;
+    transition: all 0.1s ease-in-out;
+}
+
+.hijau {
+    font-weight: 650;
+}
+
+.kanan {
+    display: flex;
+    flex: 1;
+    justify-content: flex-end;
+    gap: 20px;
+    list-style-type: none;
+    margin-right: 20px;
+    margin-bottom: 18px;
+}
+
+.kanan a {
+    color: green;
+    text-decoration: none;
+    transition: all 0.1s ease-in-out;
+}
+
+.kanan a:hover {
+    border: 1px solid green;
+    background-color: green;
+    padding: 10px;
+    border-radius: 25px;
+    color: white;
+}
+
+.latar {
+    background-color: green;
+}
+
+.carousel-item {
+    transition: transform 0.8s ease-in-out;
+}
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.home p {
+    color: white;
+    font-size: 22px;
+    line-height: 0.8;
+}
+
+.gambar img {
+    width: 40%;
+}
+
+a.tombol {
+    background-color: white;
+    color: green;
+    border: 1px solid white;
+    padding: 12px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 750;
+    transition: all 0.2s ease-in-out;
+}
+
+a.tombol:hover {
+    background-color: yellow;
+    border: 1px solid yellow;
+}
+
+.bawah {
+    margin-bottom: 30px;
+}
+
+.kedua {
+    text-align: center;
+    margin-top: 25px;
+    width: 75%;
+    margin: auto;
+}
+
+.kedua p {
+    margin-top: 15px;
+    font-weight: 550;
+}
+
+.dua {
+    margin-top: 55px;
+}
+
+.dua h1 {
+    font-size: 50px;
+}
+
+.kumpul {
+    border: 1px solid green;
+    background-color: green;
+    padding: 12px;
+    border-radius: 25px;
+    width: fit-content;
+    margin: auto;
+    display: flex;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.kumpul a {
+    gap: 20px;
+    text-decoration: none;
+    color: white;
+    font-weight: 650;
+    transition: all 0.1s ease-in-out;
+}
+
+.kumpul a:hover {
+    background-color: wheat;
+    color: green;
+    border: 1px solid white;
+    border-radius: 25px;
+    padding: 12px;
+    font-size: 18px;
+}
+
+.turun {
+    margin-bottom: 25px;
+}
+
+a.tekan {
+    color: green;
+    border: 2px solid green;
+    padding: 12px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+    margin-top: 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 750;
+    transition: all 0.2s ease-in-out;
+}
+
+.kotak {
+    display: flex;
+    justify-content: center;
+    border: 1px solid white;
+    padding: 12px;
+    margin-top: 25px;
+}
+
+a.kotak1 {
+    border: 1px solid green;
+    padding: 12px;
+    background-color: green;
+    text-decoration: none;
+    color: white;
+    font-weight: 650;
+}
+
+a.kotak2 {
+    padding: 12px;
+    background-color: white;
+    transition: all 0.1s ease-in-out;
+    text-decoration: none;
+    color: green;
+    font-weight: 650;
+    box-shadow: 0px 8px 12px black;
+}
+
+a.kotak2:hover {
+    background-color: green;
+    color: white;
+}
+
+.picture img {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.sejijir {
+    display: flex;
+    margin-top: 30px;
+}
+
+.pic {
+    width: 100%;
+}
+
+.pic img {
+    width: 100%;
+    height: 75%;
+    margin-top: 55px;
+}
+
+.teks {
+    margin-left: 20px;
+    border: 1px solid green;
+    padding: 12px;
+    background-color: green;
+    color: white;
+    width: fit-content;
+    margin: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-right: 25px;
+}
+
+.teks h1 {
+    font-size: 50px;
+    margin-bottom: 25px;
+}
+
+.tempat {
+    display: flex;
+}
+
+.foto1 img {
+    width: 80%;
+    height: 100%;
+    margin-left: 40px;
+}
+
+.foto3 img {
+    margin-left: 50px;
+    margin-right: 40px;
+}
+
+.tempet {
+    display: flex;
+    margin-top: 45px;
+}
+
+.foto5 {
+    width: 65%;
+    margin-right: 40px;
+}
+
+.foto5 img {
+    width: 90%;
+    height: 100%;
+    margin-left: 40px;
+}
+
+.foto4 {
+    margin: auto;
+}
+
+.place {
+    display: flex;
+}
+
+.place h4 {
+    margin-top: 17px;
+}
+
+.foto4 img {
+    width: 15%;
+}
+
+.kumpul img {
+    border-radius: 25px;
+}
+
+.peta {
+    display: flex;
+}
+
+.pack {
+    width: 80%;
+}
+
+.kalimat {
+    text-align: left;
+}
+
+.kalimat h1 {
+    font-size: 50px;
+    font-weight: 650;
+}
+
+.down {
+    margin-bottom: 25px;
+}
+
+.dia {
+    margin-top: 55px;
+}
+
+.dia h1 {
+    font-size: 50px;
+    text-align: center;
+}
+
+.bagi {
+    display: flex;
+    margin-top: 25px;
+}
+
+.pick {
+    width: 240%;
+    display: block;
+}
+
+.pick img {
+    width: 90%;
+    margin-left: 45px;
+}
+
+.dai {
+    margin-top: 55px;
+    margin-left: 45px;
+}
+
+.dai h1 {
+    font-size: 50px;
+    text-align: center;
+}
+
+.bago {
+    display: flex;
+    margin-top: 25px;
+}
+
+.dawg {
+    margin-top: 55px;
+    text-align: left;
+}
+
+.dawg h1 {
+    font-size: 50px;
+    text-align: left;
+}
+
+.besar {
+    font-size: 25px;
+}
+
+.jarak {
+    width: 90%;
+}
+
+.lingkaran {
+    width: 70%;
+    margin: auto;
+}
+
+.lingkaran img {
+    width: 80%;
+}
+
+/* Animasi logo berjalan (cepat & berulang terus) */
+.scrolling-banner {
+    background: white;
+    margin-top: 40px;
+    margin-bottom: 25px;
+    padding: 25px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    padding-right: 80px;
+    width: max-content;
+    animation: scroll-logo 6s linear infinite;
+}
+
+.scrolling-banner:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-track img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+}
+
+@keyframes scroll-logo {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+a.tekken{
+    color: green;
+    border: 2px solid green;
+    padding: 12px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+    position: absolute;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 750;
+    transition: all 0.2s ease-in-out;
+}
+
+.letak {
+    display: flex;
+    justify-content: space-between; /* Mendorong .letak1 ke kiri & .paragraf ke kanan */
+    align-items: center;            /* Opsional: agar sejajar secara vertikal di tengah */
+    background-color: green;
+    color: white;
+    padding: 35px 45px 25px 45px;
+}
+
+.letak p {
+    flex: 1;
+    margin-left: 55px;
+}
+
+.konten {
+    width: fit-content;
+}
+
+.lebar {
+    width: 60%;
+}
+
+.paragraf {
+   line-height: 0.6;
+   text-align: left;
+}
+
+.tengah {
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
