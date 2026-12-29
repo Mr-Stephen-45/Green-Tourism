@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Berita — GreenTrip Bali</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#091f16',
+                            900: '#0f3323',
+                            800: '#164932',
+                            700: '#1e6243',
+                            600: '#277a54',
+                            100: '#e3f3ea',
+                            50: '#f2faf5',
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 18px 42px -18px rgba(15, 51, 35, 0.22)',
+                        glass: '0 10px 30px -10px rgba(0, 0, 0, 0.25)',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .slide-anim {
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .slide-up { transform: translateY(36px); }
+        .slide-left { transform: translateX(-44px); }
+        .slide-right { transform: translateX(44px); }
+        .slide-anim.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-forest-600 selection:text-white overflow-x-hidden">
+
+    <!-- Fixed Floating Navbar -->
+    <header id="main-navbar" class="fixed top-0 inset-x-0 z-50 px-4 sm:px-8 py-4 transition-all duration-300">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
+                <span class="h-9 w-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-emerald-300 transition-transform duration-300 group-hover:scale-105">
+                    <i class="fa-solid fa-leaf text-sm"></i>
+                </span>
+                <div class="leading-none">
+                    <span class="block text-lg sm:text-xl font-bold tracking-tight text-white">GreenTrip</span>
+                    <span class="block text-[11px] font-medium text-emerald-200/90">Bali</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1 rounded-full bg-white/12 backdrop-blur-md border border-white/25 px-2.5 py-1.5 shadow-glass text-xs lg:text-sm font-medium text-white/90">
+                <a href="index.html" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Beranda</a>
+                <a href="destinasi.html" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Destinasi</a>
+                <a href="index.html#green-tourism" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Green Tourism</a>
+                <a href="index.html#program" class="px-3.5 py-1.5 rounded-full hover:bg-white/15 transition">Program</a>
+                <a href="newsletter.html" class="px-4 py-1.5 rounded-full bg-white/20 text-white font-semibold transition">Newsletter</a>
+            </nav>
+
+            <a href="newsletter.html#langganan" class="hidden md:inline-flex items-center gap-2 rounded-full bg-white text-forest-950 hover:bg-emerald-50 px-4 py-2.5 text-xs font-bold tracking-wide uppercase transition shadow-glass shrink-0">
+                Daftar <i class="fa-regular fa-envelope text-[11px]"></i>
+            </a>
+
+            <button
+                id="hamburger-btn"
+                type="button"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false"
+                aria-controls="mobile-nav"
+                onclick="toggleMobileMenu()"
+                class="md:hidden h-10 w-10 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white hover:bg-white/25 flex items-center justify-center transition active:scale-95"
+            >
+                <i id="hamburger-icon" class="fa-solid fa-bars text-sm transition-transform duration-300"></i>
+            </button>
+        </div>
+
+        <div id="mobile-nav" class="md:hidden max-w-6xl mx-auto overflow-hidden max-h-0 opacity-0 transition-all duration-300 ease-out">
+            <nav class="mt-3 rounded-2xl bg-forest-950/95 backdrop-blur-xl border border-white/15 p-2 flex flex-col gap-1 text-sm font-medium text-white shadow-glass">
+                <a href="index.html" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Beranda</a>
+                <a href="destinasi.html" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Destinasi</a>
+                <a href="index.html#green-tourism" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Green Tourism</a>
+                <a href="index.html#program" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Program</a>
+                <a href="newsletter.html" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl bg-white/15 font-semibold">Newsletter</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Full-Bleed Hero Detail Berita -->
+    <section class="relative min-h-[440px] lg:min-h-[500px] flex flex-col justify-end overflow-hidden bg-forest-950 text-white">
+        <div class="absolute inset-0">
+            <img id="hero-img" src="Gambar/Pantai.jpg" alt="Gambar Berita" class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-950/95 via-forest-950/65 to-forest-950/75"></div>
+        </div>
+
+        <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-28 pb-10 lg:pb-12 space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="newsletter.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-200 hover:text-white transition">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Portal Berita
+                </a>
+                <span id="hero-badge" class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-semibold text-emerald-100">
+                    Edisi #15 · Konservasi
+                </span>
+            </div>
+
+            <h1 id="hero-title" class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white max-w-4xl drop-shadow">
+                Penanaman 1.000 Mangrove di Pesisir Jimbaran Perkuat Sabuk Hijau Bali Selatan
+            </h1>
+
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-emerald-100/90 pt-1">
+                <span><i class="fa-regular fa-calendar mr-1.5 text-emerald-300"></i><span id="hero-date">28 Desember 2026</span></span>
+                <span><i class="fa-regular fa-clock mr-1.5 text-emerald-300"></i><span id="hero-read">3 menit baca</span></span>
+                <span><i class="fa-solid fa-pen-nib mr-1.5 text-emerald-300"></i>Redaksi GreenTrip Bali</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-8 py-14 lg:py-20 space-y-16">
+
+        <!-- Grid 2 Kolom: 8/12 Isi Berita + 4/12 Sticky Sidebar -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+            <!-- Isi Artikel (8/12) -->
+            <article class="lg:col-span-8 space-y-6 slide-anim slide-left">
+                <p id="article-lead" class="text-base sm:text-lg font-medium text-forest-950 leading-relaxed"></p>
+
+                <div id="article-body" class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed"></div>
+
+                <!-- Kutipan Highlight -->
+                <blockquote class="rounded-3xl bg-forest-50 border-l-4 border-forest-700 p-6 space-y-2">
+                    <p id="article-quote" class="font-serif text-xl sm:text-2xl font-semibold text-forest-950 italic leading-snug"></p>
+                    <footer class="text-xs font-semibold text-forest-700">— GreenTrip Bali</footer>
+                </blockquote>
+
+                <!-- Tag & Aksi Bagikan -->
+                <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div id="article-tags" class="flex flex-wrap gap-2"></div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="shareArticle()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest-50 hover:bg-forest-100 border border-forest-200 text-xs font-semibold text-forest-900 transition">
+                            <i class="fa-solid fa-share-nodes"></i> Bagikan
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Sticky Sidebar (4/12) -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-5 slide-anim slide-right">
+                <!-- Poin Penting -->
+                <div class="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft space-y-4">
+                    <h3 class="text-base font-bold text-forest-950 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-forest-600"></i> Poin Penting Berita
+                    </h3>
+                    <ul id="article-points" class="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed"></ul>
+                </div>
+
+                <!-- Mini Form Langganan Newsletter -->
+                <div class="rounded-3xl bg-forest-800 text-white p-6 space-y-4 shadow-soft">
+                    <div class="space-y-1">
+                        <h3 class="text-base font-bold">Jangan Lewatkan Edisi Berikutnya</h3>
+                        <p class="text-xs text-emerald-100/90 leading-relaxed">
+                            Dapatkan rangkuman berita green tourism Bali langsung di email Anda.
+                        </p>
+                    </div>
+                    <form onsubmit="subscribeMini(event)" class="space-y-2.5">
+                        <input id="mini-email" type="email" required placeholder="Masukkan email Anda" class="w-full rounded-full bg-white px-4 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none" />
+                        <button type="submit" class="w-full rounded-full bg-emerald-400 hover:bg-emerald-300 text-forest-950 font-bold text-xs py-2.5 transition">
+                            Daftar Newsletter
+                        </button>
+                    </form>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Berita Terkait -->
+        <section class="slide-anim slide-up space-y-5 pt-4 border-t border-slate-200">
+            <div class="flex items-end justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-forest-700">
+                        <i class="fa-regular fa-newspaper"></i> Baca Lainnya
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-forest-950 tracking-tight">Berita &amp; Edisi Terkait</h2>
+                </div>
+                <a href="newsletter.html" class="text-xs sm:text-sm font-semibold text-forest-700 hover:text-forest-900 shrink-0">
+                    Lihat Semua <i class="fa-solid fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+
+            <div id="related-grid" class="flex md:grid md:grid-cols-3 gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="slide-anim slide-up mt-8 bg-forest-950 text-slate-300 text-xs sm:text-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-10 grid grid-cols-1 md:grid-cols-12 gap-7">
+            <div class="md:col-span-3 space-y-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="h-8 w-8 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center">
+                        <i class="fa-solid fa-leaf text-sm"></i>
+                    </span>
+                    <div class="leading-none">
+                        <span class="block font-bold text-white text-base">GreenTrip</span>
+                        <span class="block text-emerald-300 text-xs">Bali</span>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400">Explore Bali, Preserve Nature.</p>
+            </div>
+
+            <div class="md:col-span-3 space-y-1.5">
+                <p class="font-semibold text-white">Kontak</p>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    <i class="fa-solid fa-location-dot text-emerald-400 mr-1.5"></i>
+                    Gang Jalan Srisama, Kayumanis III No. 6, Lantai Dua Bali, Indonesia 80361
+                </p>
+                <p class="text-xs text-slate-400">
+                    <i class="fa-regular fa-envelope text-emerald-400 mr-1.5"></i>
+                    info@greentripbali.com
+                </p>
+            </div>
+
+            <div class="md:col-span-2 space-y-1.5">
+                <p class="font-semibold text-white">Tautan</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Syarat &amp; Ketentuan | Privasi &amp; Kebijakan | FAQ</p>
+            </div>
+
+            <div class="md:col-span-2 space-y-2">
+                <p class="font-semibold text-white">Ikuti Kami</p>
+                <div class="flex items-center gap-2 text-white">
+                    <a href="#" class="h-7 w-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="h-7 w-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="h-7 w-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="h-7 w-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 space-y-2">
+                <p class="font-semibold text-white">Bahasa</p>
+                <select aria-label="Bahasa" class="w-full rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-xs text-white focus:outline-none">
+                    <option class="text-slate-900" selected>Indonesia</option>
+                    <option class="text-slate-900">English</option>
+                </select>
+            </div>
+        </div>
+        <div class="border-t border-white/10 py-4 text-center text-xs text-slate-400">
+            © GreenTrip Bali - 2026. Bersama menuju pariwisata berkelanjutan.
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll state
+        const navbar = document.getElementById('main-navbar');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY > 40;
+            navbar.classList.toggle('bg-forest-950/90', scrolled);
+            navbar.classList.toggle('backdrop-blur-md', scrolled);
+            navbar.classList.toggle('shadow-lg', scrolled);
+            navbar.classList.toggle('py-2.5', scrolled);
+            navbar.classList.toggle('py-4', !scrolled);
+        });
+
+        // Mobile menu
+        const mobileNav = document.getElementById('mobile-nav');
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+
+        function setMobileMenu(open) {
+            hamburgerBtn.setAttribute('aria-expanded', String(open));
+            mobileNav.classList.toggle('max-h-0', !open);
+            mobileNav.classList.toggle('opacity-0', !open);
+            mobileNav.classList.toggle('max-h-96', open);
+            mobileNav.classList.toggle('opacity-100', open);
+            hamburgerIcon.classList.toggle('fa-bars', !open);
+            hamburgerIcon.classList.toggle('fa-xmark', open);
+        }
+        function toggleMobileMenu() { setMobileMenu(hamburgerBtn.getAttribute('aria-expanded') !== 'true'); }
+        function closeMobileMenu() { setMobileMenu(false); }
+
+        // Data Berita (sesuai urutan dengan newsletter.html)
+        const articles = [
+            {
+                badge: 'Edisi #15 · Konservasi',
+                topic: 'Konservasi',
+                date: '28 Desember 2026',
+                readTime: '3 menit baca',
+                title: 'Penanaman 1.000 Mangrove di Pesisir Jimbaran Perkuat Sabuk Hijau Bali Selatan',
+                img: 'Gambar/Pantai.jpg',
+                lead: 'Kolaborasi relawan, komunitas pemuda, dan pelaku pariwisata lokal berhasil menanam 1.000 bibit mangrove di kawasan pesisir Jimbaran sebagai upaya memperkuat perlindungan alami garis pantai Bali Selatan.',
+                paragraphs: [
+                    'Kegiatan ini tidak hanya berfokus pada penanaman bibit, tetapi juga pemantauan berkala selama enam bulan pertama agar tingkat keberhasilan tumbuh tetap optimal.',
+                    'Selain membantu menahan abrasi pantai dan menjaga habitat biota laut, ekosistem mangrove berperan penting sebagai penyerap karbon alami (blue carbon) yang mendukung keseimbangan iklim.',
+                    'Melalui keterlibatan wisatawan dalam sesi edukasi singkat sebelum penanaman, program ini diharapkan menumbuhkan kesadaran bahwa liburan di Bali dapat berjalan beriringan dengan pelestarian alam.'
+                ],
+                quote: '“Satu bibit mangrove yang dirawat bersama adalah investasi jangka panjang untuk pesisir Bali yang tetap lestari.”',
+                points: [
+                    '1.000 bibit mangrove ditanam di koridor pesisir Jimbaran.',
+                    'Melibatkan komunitas pemuda, relawan, dan mitra pariwisata lokal.',
+                    'Pemantauan berkala dilakukan untuk menjaga pertumbuhan bibit.'
+                ],
+                tags: ['#Konservasi', '#MangroveBali', '#GreenTourism']
+            },
+            {
+                badge: 'Edisi #14 · Desa Wisata',
+                topic: 'Desa Wisata',
+                date: '18 Desember 2026',
+                readTime: '4 menit baca',
+                title: 'Merawat Subak: Cara Jatiluwih Menjaga Keseimbangan Air dan Wisata',
+                img: 'Gambar/Infografik Ekowisata Bali Berkelanjutan.png',
+                lead: 'Sistem irigasi tradisional Subak di Jatiluwih, Tabanan menjadi contoh nyata bagaimana kearifan lokal mampu menjaga keberlanjutan air dan pertanian di tengah berkembangnya pariwisata alam.',
+                paragraphs: [
+                    'Berlandaskan filosofi Tri Hita Karana, pembagian air antarpetani diatur secara adil dan transparan melalui musyawarah anggota Subak.',
+                    'Pengelolaan jalur trekking yang terarah membantu wisatawan menikmati hamparan sawah berundak tanpa merusak pematang maupun mengganggu aktivitas bercocok tanam warga.',
+                    'Dengan membeli hasil panen lokal atau menggunakan jasa pemandu desa, wisatawan turut membantu menjaga agar profesi petani tetap berkelanjutan.'
+                ],
+                quote: '“Subak bukan sekadar pemandangan hijau, melainkan sistem sosial dan ekologi yang menjaga napas pertanian Bali.”',
+                points: [
+                    'Distribusi air diatur adil melalui sistem irigasi Subak.',
+                    'Jalur trekking terarah melindungi area tanam padi.',
+                    'Ekonomi desa didukung langsung dari hasil panen dan wisata.'
+                ],
+                tags: ['#DesaWisata', '#Subak', '#Jatiluwih']
+            },
+            {
+                badge: 'Edisi #13 · Desa Wisata',
+                topic: 'Desa Wisata',
+                date: '05 Desember 2026',
+                readTime: '3 menit baca',
+                title: 'Penglipuran dan Konsistensi Kawasan Bebas Kendaraan Bermotor',
+                img: 'Gambar/55 Hotel.jpg',
+                lead: 'Desa Adat Penglipuran di Bangli terus menjaga identitasnya sebagai kawasan bebas kendaraan bermotor di area inti permukiman.',
+                paragraphs: [
+                    'Kendaraan bermotor diarahkan ke area parkir terpadu di luar gerbang utama sehingga udara di sepanjang jalan desa tetap sejuk dan nyaman bagi pejalan kaki.',
+                    'Selain itu, komitmen warga dalam merawat hutan bambu adat dan memilah sampah rumah tangga membuat lingkungan desa tetap bersih sepanjang tahun.'
+                ],
+                quote: '“Kedisiplinan bersama warga menjadi kunci utama kenyamanan dan kebersihan sebuah desa wisata.”',
+                points: [
+                    'Area inti desa bebas dari kendaraan bermotor.',
+                    'Hutan bambu adat dijaga sebagai kawasan resapan air.',
+                    'Pemilahan sampah dimulai dari tingkat rumah tangga.'
+                ],
+                tags: ['#Penglipuran', '#DesaWisata', '#RendahEmisi']
+            },
+            {
+                badge: 'Edisi #12 · UMKM',
+                topic: 'UMKM',
+                date: '22 November 2026',
+                readTime: '3 menit baca',
+                title: 'Kerajinan Anyaman & Pangan Organik Karya UMKM Desa Bali',
+                img: 'Gambar/eco-warriors.png',
+                lead: 'Semakin banyak UMKM desa di Bali yang beralih ke bahan baku lokal dan kemasan ramah lingkungan untuk mengurangi timbulan sampah plastik.',
+                paragraphs: [
+                    'Produk seperti tas anyaman bambu, sabun alami, dan beras organik hasil pertanian lokal kini semakin mudah ditemukan di pasar komunitas maupun mitra akomodasi.',
+                    'Dukungan wisatawan dengan memilih produk buatan lokal membantu menjaga perputaran ekonomi langsung di tingkat desa.'
+                ],
+                quote: '“Membeli karya lokal berarti ikut menjaga keterampilan tradisi sekaligus mengurangi jejak pengiriman jarak jauh.”',
+                points: [
+                    'Penggunaan bahan alami menggantikan kemasan plastik sekali pakai.',
+                    'Pemberdayaan pengrajin dan petani organik setempat.',
+                    'Terhubung langsung dengan wisatawan dan mitra eco-resort.'
+                ],
+                tags: ['#UMKMBali', '#ProdukLokal', '#EcoFriendly']
+            },
+            {
+                badge: 'Edisi #11 · Edukasi',
+                topic: 'Edukasi',
+                date: '10 November 2026',
+                readTime: '3 menit baca',
+                title: 'Panduan Praktis Menjadi Wisatawan Bertanggung Jawab di Bali',
+                img: 'Gambar/gambar_ketiga_eco_tourism.png',
+                lead: 'Menerapkan green tourism saat berlibur tidak sulit dan dapat dimulai dari kebiasaan sederhana sebelum serta selama perjalanan.',
+                paragraphs: [
+                    'Langkah pertama adalah membawa botol minum ulang, alat makan pribadi, dan tas belanja lipat untuk mengurangi sampah plastik harian.',
+                    'Langkah berikutnya adalah memilih rute perjalanan yang searah, menggunakan transportasi bersama bila memungkinkan, serta menghormati etika adat saat mengunjungi desa maupun area pura.'
+                ],
+                quote: '“Jejak terbaik yang ditinggalkan wisatawan adalah kenangan baik dan dampak positif bagi warga lokal.”',
+                points: [
+                    'Bawa tumbler dan tas belanja pribadi.',
+                    'Kelompokkan rute kunjungan agar lebih hemat energi.',
+                    'Patuhi etika adat dan aturan kawasan wisata.'
+                ],
+                tags: ['#Edukasi', '#WisataBertanggungJawab', '#BaliHijau']
+            }
+        ];
+
+        // Ambil ?id= dari URL
+        const params = new URLSearchParams(window.location.search);
+        const rawId = parseInt(params.get('id'), 10);
+        const currentIndex = (!isNaN(rawId) && articles[rawId]) ? rawId : 0;
+        const current = articles[currentIndex];
+
+        // Render Konten Berita
+        document.title = `${current.title} — GreenTrip Bali`;
+        document.getElementById('hero-img').src = current.img;
+        document.getElementById('hero-img').alt = current.title;
+        document.getElementById('hero-badge').textContent = current.badge;
+        document.getElementById('hero-title').textContent = current.title;
+        document.getElementById('hero-date').textContent = current.date;
+        document.getElementById('hero-read').textContent = current.readTime;
+        document.getElementById('article-lead').textContent = current.lead;
+        document.getElementById('article-quote').textContent = current.quote;
+
+        document.getElementById('article-body').innerHTML = current.paragraphs
+            .map((p) => `<p>${p}</p>`)
+            .join('');
+
+        document.getElementById('article-points').innerHTML = current.points
+            .map((pt) => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-forest-600 mt-1 shrink-0"></i><span>${pt}</span></li>`)
+            .join('');
+
+        document.getElementById('article-tags').innerHTML = current.tags
+            .map((tag) => `<span class="px-3 py-1 rounded-full bg-forest-50 border border-forest-100 text-xs font-semibold text-forest-800">${tag}</span>`)
+            .join('');
+
+        // Render Berita Terkait (3 selain berita aktif)
+        const related = articles
+            .map((item, idx) => ({ item, idx }))
+            .filter(({ idx }) => idx !== currentIndex)
+            .slice(0, 3);
+
+        document.getElementById('related-grid').innerHTML = related
+            .map(({ item, idx }) => `
+                <article class="snap-start shrink-0 w-[80%] sm:w-[48%] md:w-auto rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative h-40 overflow-hidden">
+                        <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" />
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-[11px] font-semibold text-forest-800">${item.topic}</span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <p class="text-[11px] text-slate-400">${item.date}</p>
+                            <h3 class="text-sm font-bold text-forest-950 mt-1 line-clamp-2">${item.title}</h3>
+                        </div>
+                        <a href="detail-berita.html?id=${idx}" class="inline-flex items-center gap-1.5 text-xs font-bold text-forest-700 hover:text-forest-900 pt-2 border-t border-slate-100">
+                            Baca Berita <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+            `)
+            .join('');
+
+        // Aksi Bagikan & Langganan
+        function shareArticle() {
+            if (navigator.share) {
+                navigator.share({ title: current.title, url: window.location.href });
+            } else {
+                navigator.clipboard?.writeText(window.location.href);
+                alert('Tautan berita disalin ke clipboard.');
+            }
+        }
+
+        function subscribeMini(e) {
+            e.preventDefault();
+            const input = document.getElementById('mini-email');
+            alert(`Terima kasih! ${input.value} telah terdaftar di Newsletter GreenTrip Bali.`);
+            input.value = '';
+        }
+
+        // Scroll animations
+        const slideObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    slideObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        document.querySelectorAll('.slide-anim').forEach((el) => slideObserver.observe(el));
+    </script>
+</body>
+</html>
